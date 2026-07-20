@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>杏林春診所 Xinglinchun Clinic — 格拉斯哥中醫針灸診所</title>
+<meta name="description" content="杏林春診所位於格拉斯哥,提供針灸、拔罐、中藥調理等傳統中醫療程,劉醫師主理。首次諮詢免費,立即線上預約。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Noto+Serif+TC:wght@500;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink: #1F3A34;
+    --ink-deep: #14261F;
+    --paper: #FBF8F2;
+    --paper-warm: #F3EDE0;
+    --ginger: #C17A3D;
+    --ginger-deep: #A5642E;
+    --sage: #7E9C87;
+    --charcoal: #2B2622;
+    --line-gold: #B08D57;
+    --radius: 2px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+  }
+
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--charcoal);
+    font-family:'Work Sans', sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    color:var(--ink-deep);
+    margin:0 0 0.4em;
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+
+  .zh{
+    font-family:'Noto Serif TC', serif;
+  }
+
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+
+  .wrap{
+    max-width:1120px;
+    margin:0 auto;
+    padding:0 28px;
+  }
+
+  .eyebrow{
+    font-size:0.78rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--ginger-deep);
+    font-weight:600;
+    margin-bottom:0.9em;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:22px;
+    height:1px;
+    background:var(--ginger-deep);
+    display:inline-block;
+  }
+
+  /* ---------- Header ---------- */
+  header{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:rgba(251,248,242,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid rgba(31,58,52,0.1);
+  }
+  .nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:16px 28px;
+    max-width:1120px;
+    margin:0 auto;
+  }
+  .brand{
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+  }
+  .brand-zh{
+    font-family:'Noto Serif TC', serif;
+    font-size:1.5rem;
+    font-weight:700;
+    color:var(--ink-deep);
+  }
+  .brand-en{
+    font-size:0.72rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--sage);
+    font-weight:600;
+  }
+  .nav-links{
+    display:flex;
+    gap:32px;
+    font-size:0.92rem;
+    font-weight:500;
+  }
+  .nav-links a{
+    opacity:0.75;
+    transition:opacity 0.2s ease;
+  }
+  .nav-links a:hover{opacity:1;}
+
+  .nav-actions{
+    display:flex;
+    align-items:center;
+    gap:18px;
+  }
+  .phone-link{
+    font-size:0.9rem;
+    font-weight:500;
+    opacity:0.85;
+    display:none;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:11px 22px;
+    background:var(--ginger);
+    color:var(--paper);
+    border-radius:var(--radius);
+    font-weight:600;
+    font-size:0.88rem;
+    letter-spacing:0.01em;
+    border:none;
+    cursor:pointer;
+    transition:background 0.2s ease, transform 0.2s ease;
+  }
+  .btn:hover{background:var(--ginger-deep); transform:translateY(-1px);}
+  .btn-ghost{
+    background:transparent;
+    color:var(--ink-deep);
+    border:1px solid rgba(31,58,52,0.3);
+  }
+  .btn-ghost:hover{background:rgba(31,58,52,0.06); transform:none;}
+
+  .mobile-toggle{
+    display:none;
+    background:none;
+    border:none;
+    cursor:pointer;
+    padding:6px;
+  }
+  .mobile-toggle span{
+    display:block;
+    width:22px;
+    height:2px;
+    background:var(--ink-deep);
+    margin:5px 0;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    overflow:hidden;
+    padding:88px 0 100px;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:56px;
+    align-items:center;
+  }
+  .hero h1{
+    font-size:clamp(2.3rem, 4.4vw, 3.6rem);
+    line-height:1.08;
+  }
+  .hero h1 em{
+    font-style:italic;
+    color:var(--ginger-deep);
+  }
+  .hero-sub{
+    font-size:1.08rem;
+    color:rgba(43,38,34,0.78);
+    max-width:46ch;
+    margin:22px 0 34px;
+  }
+  .hero-ctas{
+    display:flex;
+    gap:16px;
+    flex-wrap:wrap;
+  }
+
+  .qi-line{
+    position:absolute;
+    top:0;
+    right:-8%;
+    width:62%;
+    height:100%;
+    opacity:0.9;
+    pointer-events:none;
+  }
+  .qi-line path{
+    fill:none;
+    stroke:var(--sage);
+    stroke-width:1.4;
+    stroke-dasharray:1400;
+    stroke-dashoffset:1400;
+    animation:draw 2.6s ease forwards 0.3s;
+  }
+  .qi-line path.accent{
+    stroke:var(--ginger);
+    stroke-width:1.8;
+  }
+  @keyframes draw{
+    to{stroke-dashoffset:0;}
+  }
+
+  .hero-card{
+    position:relative;
+    background:var(--ink-deep);
+    color:var(--paper);
+    border-radius:var(--radius);
+    padding:34px;
+    z-index:2;
+  }
+  .hero-card .eyebrow{color:var(--sage);}
+  .hero-card .eyebrow::before{background:var(--sage);}
+  .hero-card h3{
+    color:var(--paper);
+    font-size:1.4rem;
+    margin-bottom:12px;
+  }
+  .hero-card p{
+    color:rgba(251,248,242,0.75);
+    font-size:0.95rem;
+    margin-bottom:22px;
+  }
+  .hero-card .btn{width:100%; justify-content:center;}
+  .hero-card-note{
+    font-size:0.8rem;
+    color:rgba(251,248,242,0.55);
+    margin-top:14px;
+    text-align:center;
+  }
+
+  /* ---------- Trust strip ---------- */
+  .trust{
+    border-top:1px solid rgba(31,58,52,0.12);
+    border-bottom:1px solid rgba(31,58,52,0.12);
+    background:var(--paper-warm);
+  }
+  .trust-grid{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    padding:26px 0;
+  }
+  .trust-item{
+    text-align:center;
+    padding:0 12px;
+    border-right:1px solid rgba(31,58,52,0.1);
+  }
+  .trust-item:last-child{border-right:none;}
+  .trust-num{
+    font-family:'Fraunces', serif;
+    font-size:1.9rem;
+    color:var(--ink-deep);
+    font-weight:600;
+  }
+  .trust-label{
+    font-size:0.78rem;
+    color:rgba(43,38,34,0.65);
+    letter-spacing:0.02em;
+  }
+
+  /* ---------- Section shared ---------- */
+  section{padding:96px 0;}
+  .section-head{
+    max-width:640px;
+    margin:0 0 52px;
+  }
+  .section-head h2{font-size:clamp(1.9rem, 3vw, 2.5rem);}
+  .section-head p{
+    color:rgba(43,38,34,0.72);
+    font-size:1.02rem;
+    margin-top:14px;
+  }
+
+  /* ---------- About / Doctor ---------- */
+  .about{
+    display:grid;
+    grid-template-columns:0.85fr 1.15fr;
+    gap:56px;
+    align-items:center;
+  }
+  .doctor-photo{
+    aspect-ratio:4/5;
+    background:linear-gradient(160deg, var(--sage), var(--ink));
+    border-radius:var(--radius);
+    display:flex;
+    align-items:flex-end;
+    padding:24px;
+    color:var(--paper);
+  }
+  .doctor-photo-tag{
+    font-size:0.85rem;
+    background:rgba(0,0,0,0.25);
+    padding:8px 14px;
+    border-radius:var(--radius);
+  }
+  .badges{
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+    margin-top:26px;
+  }
+  .badge{
+    font-size:0.82rem;
+    padding:8px 14px;
+    border:1px solid rgba(31,58,52,0.25);
+    border-radius:var(--radius);
+    color:var(--ink-deep);
+  }
+
+  /* ---------- Services ---------- */
+  .services-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:2px;
+    background:rgba(31,58,52,0.12);
+    border:1px solid rgba(31,58,52,0.12);
+  }
+  .service-card{
+    background:var(--paper);
+    padding:32px 28px;
+    transition:background 0.2s ease;
+  }
+  .service-card:hover{background:var(--paper-warm);}
+  .service-card h3{font-size:1.2rem;}
+  .service-card p{
+    font-size:0.92rem;
+    color:rgba(43,38,34,0.7);
+    margin-top:8px;
+  }
+  .service-mark{
+    width:34px;
+    height:34px;
+    border:1.4px solid var(--ginger);
+    border-radius:50%;
+    margin-bottom:18px;
+  }
+
+  /* ---------- Offer ---------- */
+  .offer{
+    background:var(--ink-deep);
+    color:var(--paper);
+  }
+  .offer .wrap{
+    display:grid;
+    grid-template-columns:1.2fr 0.8fr;
+    gap:48px;
+    align-items:center;
+  }
+  .offer .eyebrow{color:var(--sage);}
+  .offer .eyebrow::before{background:var(--sage);}
+  .offer h2{color:var(--paper); font-size:clamp(1.8rem,3vw,2.3rem);}
+  .offer p{color:rgba(251,248,242,0.78); font-size:1rem; margin-top:14px; max-width:52ch;}
+  .offer-panel{
+    background:rgba(251,248,242,0.06);
+    border:1px solid rgba(251,248,242,0.16);
+    padding:30px;
+    border-radius:var(--radius);
+  }
+  .offer-panel .price{
+    font-family:'Fraunces', serif;
+    font-size:2.4rem;
+    color:var(--ginger);
+  }
+  .offer-panel .price-label{
+    font-size:0.85rem;
+    color:rgba(251,248,242,0.6);
+    margin-bottom:18px;
+  }
+
+  /* ---------- Testimonials ---------- */
+  .testimonials-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:28px;
+  }
+  .testimonial{
+    background:var(--paper-warm);
+    padding:28px;
+    border-radius:var(--radius);
+    border-left:3px solid var(--ginger);
+  }
+  .testimonial p{
+    font-size:0.95rem;
+    color:var(--charcoal);
+    font-style:italic;
+    margin-bottom:16px;
+  }
+  .testimonial-name{
+    font-size:0.85rem;
+    font-weight:600;
+    color:var(--ink-deep);
+  }
+  .testimonial-sample{
+    display:inline-block;
+    margin-top:2px;
+    font-size:0.72rem;
+    color:rgba(43,38,34,0.5);
+  }
+
+  /* ---------- Booking ---------- */
+  .booking{
+    background:var(--paper-warm);
+  }
+  .booking-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:56px;
+  }
+  .booking-panel{
+    background:var(--paper);
+    border:1px solid rgba(31,58,52,0.14);
+    border-radius:var(--radius);
+    padding:34px;
+  }
+  .calendly-placeholder{
+    border:1.5px dashed rgba(31,58,52,0.3);
+    border-radius:var(--radius);
+    padding:44px 20px;
+    text-align:center;
+    color:rgba(43,38,34,0.6);
+    font-size:0.9rem;
+  }
+
+  .form-group{margin-bottom:20px;}
+  .form-row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px;
+  }
+  .form-label{
+    display:block;
+    font-size:0.78rem;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+    color:var(--sage);
+    font-weight:600;
+    margin-bottom:10px;
+  }
+  .form-input{
+    width:100%;
+    padding:11px 14px;
+    border:1px solid rgba(31,58,52,0.22);
+    border-radius:var(--radius);
+    background:var(--paper);
+    color:var(--charcoal);
+    font-family:'Work Sans', sans-serif;
+    font-size:0.94rem;
+  }
+  .form-input:focus{
+    outline:none;
+    border-color:var(--ginger);
+  }
+  .treatment-options, .time-options{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  .treatment-chip, .time-chip{
+    padding:8px 14px;
+    border:1px solid rgba(31,58,52,0.25);
+    background:var(--paper);
+    color:var(--charcoal);
+    border-radius:var(--radius);
+    font-size:0.85rem;
+    font-family:'Work Sans', sans-serif;
+    cursor:pointer;
+    transition:all 0.15s ease;
+  }
+  .treatment-chip:hover, .time-chip:hover{
+    border-color:var(--ginger);
+  }
+  .treatment-chip.selected, .time-chip.selected{
+    background:var(--ink-deep);
+    border-color:var(--ink-deep);
+    color:var(--paper);
+  }
+  .info-row{
+    display:flex;
+    gap:14px;
+    padding:16px 0;
+    border-bottom:1px solid rgba(31,58,52,0.1);
+  }
+  .info-row:last-child{border-bottom:none;}
+  .info-label{
+    font-size:0.78rem;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--sage);
+    font-weight:600;
+    width:110px;
+    flex-shrink:0;
+  }
+  .info-value{font-size:0.95rem;}
+
+  /* ---------- Footer ---------- */
+  footer{
+    background:var(--ink-deep);
+    color:rgba(251,248,242,0.7);
+    padding:44px 0 28px;
+    font-size:0.85rem;
+  }
+  .footer-grid{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:16px;
+    padding-bottom:24px;
+    border-bottom:1px solid rgba(251,248,242,0.12);
+    margin-bottom:20px;
+  }
+  .footer-brand{
+    font-family:'Noto Serif TC', serif;
+    font-size:1.2rem;
+    color:var(--paper);
+  }
+
+  :focus-visible{
+    outline:2px solid var(--ginger);
+    outline-offset:2px;
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (min-width: 861px){
+    .phone-link{display:inline-block;}
+  }
+  @media (max-width: 960px){
+    .hero-grid{grid-template-columns:1fr;}
+    .about{grid-template-columns:1fr;}
+    .offer .wrap{grid-template-columns:1fr;}
+    .booking-grid{grid-template-columns:1fr;}
+    .services-grid{grid-template-columns:repeat(2,1fr);}
+    .trust-grid{grid-template-columns:repeat(2,1fr);}
+    .trust-item:nth-child(2){border-right:none;}
+  }
+  @media (max-width: 720px){
+    .nav-links{display:none;}
+    .mobile-toggle{display:block;}
+    .services-grid{grid-template-columns:1fr;}
+    .testimonials-grid{grid-template-columns:1fr;}
+    .trust-grid{grid-template-columns:repeat(2,1fr);}
+    section{padding:64px 0;}
+    .hero{padding:56px 0 64px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="brand">
+      <span class="brand-zh">杏林春</span>
+      <span class="brand-en">Xinglinchun Clinic</span>
+    </div>
+    <nav class="nav-links">
+      <a href="#about">劉醫師</a>
+      <a href="#services">療程項目</a>
+      <a href="#offer">免費諮詢</a>
+      <a href="#booking">聯絡我們</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="phone-link" href="tel:+441413871424">+44 141 387 1424</a>
+      <a class="btn-ghost" style="padding:8px 14px; font-size:0.82rem;" href="index.html">English</a>
+      <a class="btn" href="#booking">立即預約</a>
+      <button class="mobile-toggle" aria-label="開啟選單"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <svg class="qi-line" viewBox="0 0 600 700" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M 40 60 C 220 120, 160 260, 340 300 S 560 420, 480 560 S 300 660, 380 700" />
+    <path class="accent" d="M 90 20 C 260 90, 200 220, 380 260 S 590 380, 500 520" />
+  </svg>
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">傳統中醫 · 格拉斯哥</p>
+      <h1>調理身體,找回<em>平衡</em></h1>
+      <p class="hero-sub">劉瑞山醫師提供針灸、中藥調理與拔罐療程——自1991年起行醫,曾於北京中國中醫科學院受訓,並為英國中醫學會(ATCM)註冊執業會員。</p>
+      <div class="hero-ctas">
+        <a class="btn" href="#booking">預約免費諮詢</a>
+        <a class="btn btn-ghost" href="#services">查看療程</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <p class="eyebrow">首次看診</p>
+      <h3>30分鐘免費諮詢</h3>
+      <p>與劉醫師詳談您的症狀,獲得專屬治療方案——完全免費,無需承諾。</p>
+      <a class="btn" href="#booking">立即預約</a>
+      <p class="hero-card-note">週一至週六,上午9時至下午6時 · 格拉斯哥 High St 300號</p>
+    </div>
+  </div>
+</section>
+
+<div class="trust">
+  <div class="wrap trust-grid">
+    <div class="trust-item">
+      <div class="trust-num">1991</div>
+      <div class="trust-label">開始行醫</div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-num">ATCM</div>
+      <div class="trust-label">註冊會員</div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-num">6</div>
+      <div class="trust-label">療程種類</div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-num">免費</div>
+      <div class="trust-label">首次諮詢</div>
+    </div>
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap about">
+    <div class="doctor-photo">
+      <span class="doctor-photo-tag">劉瑞山醫師</span>
+    </div>
+    <div>
+      <p class="eyebrow">主理醫師</p>
+      <h2>北京受訓,行醫逾三十年</h2>
+      <p style="color:rgba(43,38,34,0.75); font-size:1.02rem;">劉醫師畢業於河北醫科大學中醫學系,自1991年起執業行醫。2002年至2005年期間,於中國中醫科學院(北京)接受多位資深專家指導,專攻心腦血管、皮膚、風濕與婦科疾病。2008年起於英國執業,現為英國中醫學會(ATCM)註冊執業會員。</p>
+      <div class="badges">
+        <span class="badge">河北醫科大學中醫學學士</span>
+        <span class="badge">ATCM 註冊執業會員(FM0170037)</span>
+        <span class="badge">北京中國中醫科學院受訓</span>
+        <span class="badge">1991年起行醫 · 2008年起於英國執業</span>
+        <span class="badge">提供英語及普通話診症</span>
+      </div>
+      <p class="eyebrow" style="margin-top:32px;">專長領域</p>
+      <div class="badges">
+        <span class="badge">關節炎與關節疼痛</span>
+        <span class="badge">背痛</span>
+        <span class="badge">皮膚炎、濕疹與皮膚過敏</span>
+        <span class="badge">女性不孕與試管嬰兒調理</span>
+        <span class="badge">貝爾氏麻痺與三叉神經痛</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services" style="padding-top:0;">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">療程項目</p>
+      <h2>六種療法,同一個目標：平衡</h2>
+      <p>每個治療方案都依病人狀況調整——即使症狀相同,處方也很少完全一樣。</p>
+    </div>
+  </div>
+  <div class="wrap" style="padding:0 28px;">
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-mark"></div>
+        <h3>針灸</h3>
+        <p>以細針刺激特定穴位,緩解疼痛並疏通氣血運行。</p>
+      </div>
+      <div class="service-card">
+        <div class="service-mark"></div>
+        <h3>中藥調理</h3>
+        <p>依個人體質量身訂做的中藥處方,並隨療程進展調整。</p>
+      </div>
+      <div class="service-card">
+        <div class="service-mark"></div>
+        <h3>拔罐療法</h3>
+        <p>溫和吸力疏通氣血淤滯,舒緩肌肉與關節疼痛。</p>
+      </div>
+      <div class="service-card">
+        <div class="service-mark"></div>
+        <h3>艾灸</h3>
+        <p>溫熱療法,改善慢性疼痛部位的血液循環。</p>
+      </div>
+      <div class="service-card">
+        <div class="service-mark"></div>
+        <h3>推拿按摩</h3>
+        <p>以指壓與手掌技法為主的穴位按摩療法。</p>
+      </div>
+      <div class="service-card">
+        <div class="service-mark"></div>
+        <h3>耳燭療法</h3>
+        <p>溫和天然的方式,幫助清除耳部堆積雜質。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="offer" id="offer">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">特別優惠</p>
+      <h2>從免費諮詢開始</h2>
+      <p>正式治療前,劉醫師會花30分鐘充分了解您的狀況——包含飲食、睡眠、病史與症狀——確保第一次療程就是為您量身訂做,而非一般通用方案。</p>
+    </div>
+    <div class="offer-panel">
+      <div class="price-label">首次諮詢</div>
+      <div class="price">免費</div>
+      <a class="btn" href="#booking" style="width:100%; justify-content:center;">立即預約免費諮詢</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">病人評價</p>
+      <h2>病人怎麼說</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial">
+        <p>經過六次針灸療程後,我的髖部疼痛消失了,現在起床和行動都輕鬆許多。</p>
+        <div class="testimonial-name">— Jenry</div>
+        <div class="testimonial-sample">來自診所現有的評價頁面</div>
+      </div>
+      <div class="testimonial">
+        <p>我的手臂痛了整整一週,幾乎無法活動,做完一次針灸加按摩後明顯改善許多。</p>
+        <div class="testimonial-name">— Bale</div>
+        <div class="testimonial-sample">來自診所現有的評價頁面</div>
+      </div>
+      <div class="testimonial">
+        <p>即使是第一次來看嚴重背痛,治療後就感覺明顯好轉——對肌肉疼痛非常有效。</p>
+        <div class="testimonial-name">— Scherosis</div>
+        <div class="testimonial-sample">來自診所現有的評價頁面</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="booking" id="booking">
+  <div class="wrap booking-grid">
+    <div class="booking-panel">
+      <p class="eyebrow">線上預約</p>
+      <h2 style="font-size:1.6rem;">選擇療程與時段</h2>
+      <form id="bookingForm" style="margin-top:22px;">
+        <div class="form-group">
+          <label class="form-label">療程</label>
+          <div class="treatment-options" id="treatmentOptions">
+            <button type="button" class="treatment-chip" data-treatment="針灸">針灸</button>
+            <button type="button" class="treatment-chip" data-treatment="中藥調理">中藥調理</button>
+            <button type="button" class="treatment-chip" data-treatment="拔罐">拔罐</button>
+            <button type="button" class="treatment-chip" data-treatment="艾灸">艾灸</button>
+            <button type="button" class="treatment-chip" data-treatment="推拿按摩">推拿按摩</button>
+            <button type="button" class="treatment-chip" data-treatment="免費諮詢">免費諮詢</button>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="bookDate">日期</label>
+            <input type="date" id="bookDate" class="form-input" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">時段</label>
+            <div class="time-options" id="timeOptions">
+              <button type="button" class="time-chip" data-time="上午9:30">上午9:30</button>
+              <button type="button" class="time-chip" data-time="上午11:00">上午11:00</button>
+              <button type="button" class="time-chip" data-time="下午1:30">下午1:30</button>
+              <button type="button" class="time-chip" data-time="下午3:00">下午3:00</button>
+              <button type="button" class="time-chip" data-time="下午4:30">下午4:30</button>
+            </div>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="bookName">姓名</label>
+            <input type="text" id="bookName" class="form-input" placeholder="請輸入姓名" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="bookPhone">電話</label>
+            <input type="tel" id="bookPhone" class="form-input" placeholder="請輸入電話號碼" required>
+          </div>
+        </div>
+        <button type="submit" class="btn" style="width:100%; justify-content:center; margin-top:8px;">確認預約</button>
+      </form>
+      <div id="bookingConfirmed" style="display:none; text-align:center; padding:20px 0;">
+        <p class="eyebrow" style="justify-content:center;">預約已送出</p>
+        <h3 style="font-size:1.3rem; margin-bottom:8px;" id="confirmTreatment"></h3>
+        <p style="color:rgba(43,38,34,0.7); font-size:0.95rem;" id="confirmDetails"></p>
+        <p style="color:rgba(43,38,34,0.5); font-size:0.8rem; margin-top:14px;">這是示範表單——尚未產生真實預約。正式版上線後,將會即時確認並通知診所。</p>
+      </div>
+    </div>
+    <div class="booking-panel">
+      <p class="eyebrow">診所資訊</p>
+      <div class="info-row">
+        <div class="info-label">地址</div>
+        <div class="info-value">300 High St, Glasgow G4 0QN</div>
+      </div>
+      <div class="info-row">
+        <div class="info-label">電話</div>
+        <div class="info-value"><a href="tel:+441413871424">+44 141 387 1424</a></div>
+      </div>
+      <div class="info-row">
+        <div class="info-label">營業時間</div>
+        <div class="info-value">週一至週六,上午9時 – 下午6時</div>
+      </div>
+      <div class="info-row">
+        <div class="info-label">診症語言</div>
+        <div class="info-value">英語、普通話</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">杏林春 Xinglinchun Clinic</div>
+      <a class="btn btn-ghost" style="color:var(--paper); border-color:rgba(251,248,242,0.3);" href="#booking">預約免費諮詢</a>
+    </div>
+    <div class="wrap" style="padding:0;">© 2026 杏林春診所,格拉斯哥。此為示範首頁——設計提案用途。</div>
+  </div>
+</footer>
+
+<script>
+  const toggle = document.querySelector('.mobile-toggle');
+  const navLinks = document.querySelector('.nav-links');
+  toggle?.addEventListener('click', () => {
+    const open = navLinks.style.display === 'flex';
+    navLinks.style.display = open ? 'none' : 'flex';
+    navLinks.style.flexDirection = 'column';
+    navLinks.style.position = 'absolute';
+    navLinks.style.top = '64px';
+    navLinks.style.left = '0';
+    navLinks.style.right = '0';
+    navLinks.style.background = 'var(--paper)';
+    navLinks.style.padding = '20px 28px';
+    navLinks.style.borderBottom = '1px solid rgba(31,58,52,0.12)';
+  });
+
+  // Treatment chip selection
+  let selectedTreatment = null;
+  document.querySelectorAll('.treatment-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      document.querySelectorAll('.treatment-chip').forEach(c => c.classList.remove('selected'));
+      chip.classList.add('selected');
+      selectedTreatment = chip.dataset.treatment;
+    });
+  });
+
+  // Time chip selection
+  let selectedTime = null;
+  document.querySelectorAll('.time-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      document.querySelectorAll('.time-chip').forEach(c => c.classList.remove('selected'));
+      chip.classList.add('selected');
+      selectedTime = chip.dataset.time;
+    });
+  });
+
+  // Set min date to today
+  const dateInput = document.getElementById('bookDate');
+  if(dateInput){
+    const today = new Date().toISOString().split('T')[0];
+    dateInput.setAttribute('min', today);
+  }
+
+  // Form submission
+  const bookingForm = document.getElementById('bookingForm');
+  bookingForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if(!selectedTreatment){
+      alert('請選擇療程項目。');
+      return;
+    }
+    if(!selectedTime){
+      alert('請選擇預約時段。');
+      return;
+    }
+    const date = document.getElementById('bookDate').value;
+    const name = document.getElementById('bookName').value;
+
+    document.getElementById('confirmTreatment').textContent = selectedTreatment;
+    document.getElementById('confirmDetails').textContent =
+      `${name ? name + ',您' : '您'}預約的${date || '選定日期'} ${selectedTime} 時段已送出給杏林春診所。`;
+
+    bookingForm.style.display = 'none';
+    document.getElementById('bookingConfirmed').style.display = 'block';
+  });
+</script>
+
+</body>
+</html>
